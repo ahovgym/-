@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Для Мади — С любовью</title>
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Подключение красивых кириллических шрифтов Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Infant"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FFF9F6',
+                        blush: '#FFE4E8',
+                        roseSoft: '#F8B4C4',
+                        roseWarm: '#E06D88',
+                        roseDeep: '#B84A65',
+                        textMain: '#5C3A42',
+                        textMuted: '#8E6872',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Плавные кастомные анимации для атмосферы нежности */
+        @keyframes floatSlow {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-10px) rotate(2deg);
+            }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            15% {
+                transform: scale(1.12);
+            }
+            30% {
+                transform: scale(1);
+            }
+            45% {
+                transform: scale(1.08);
+            }
+            60% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow: 0 0 25px rgba(224, 109, 136, 0.25);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(224, 109, 136, 0.45);
+            }
+        }
+
+        @keyframes riseAndFade {
+            0% {
+                opacity: 0;
+                transform: translateY(20px) scale(0.6);
+            }
+            20% {
+                opacity: 0.85;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-140px) scale(1.1) rotate(15deg);
+            }
+        }
+
+        @keyframes tapBurst {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+            }
+            50% {
+                opacity: 0.9;
+                transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.1) rotate(var(--rot));
+            }
+            100% {
+                opacity: 0;
+                transform: translate(calc(-50% + var(--tx2)), calc(-50% + var(--ty2))) scale(0.7) rotate(var(--rot));
+            }
+        }
+
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+
+        .animate-heartbeat {
+            animation: heartbeat 2.4s ease-in-out infinite;
+        }
+
+        .animate-glow {
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+
+        .tap-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 50;
+            animation: tapBurst 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            user-select: none;
+        }
+
+        /* Убираем выделение текста при быстрых касаниях на мобильных */
+        body {
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            touch-action: manipulation;
+        }
+
+        /* Плавное появление открытки */
+        .card-transition {
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+    </style>
+</head>
+<body class="min-h-screen w-full overflow-x-hidden bg-gradient-to-b from-cream via-blush to-[#FAD3DC] text-textMain font-sans flex flex-col items-center justify-between relative selection:bg-roseSoft">
+
+    <!-- Фоновый слой с парящими сердечками и искорками -->
+    <div id="ambient-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+    <!-- Верхний декоративный акцент -->
+    <header class="w-full pt-6 pb-2 px-4 flex justify-center items-center z-10">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/60 backdrop-blur-md border border-white/80 shadow-sm">
+            <span class="text-roseWarm text-xs">✦</span>
+            <span class="text-xs font-medium tracking-widest uppercase text-textMuted">Особое послание</span>
+            <span class="text-roseWarm text-xs">✦</span>
+        </div>
+    </header>
+
+    <!-- Основной контейнер для мобильного экрана -->
+    <main class="w-full max-w-md px-5 py-2 flex-1 flex flex-col items-center justify-center z-10 relative">
+
+        <!-- ЭКРАН 1: Закрытый конверт / Приглашение открыть -->
+        <section id="envelope-screen" class="w-full flex flex-col items-center text-center card-transition">
+            <div class="mb-6 animate-float">
+                <span class="inline-block text-sm font-medium text-roseDeep bg-white/70 px-4 py-1.5 rounded-full shadow-sm border border-white">
+                    Для самого дорогого человека
+                </span>
+            </div>
+
+            <!-- Интерактивная карточка-конверт -->
+            <button id="open-card-btn" aria-label="Открыть открытку для Мади" 
+                class="group relative w-full max-w-[320px] aspect-[4/3] bg-white/85 backdrop-blur-md rounded-3xl shadow-xl border-2 border-white flex flex-col items-center justify-center p-6 transition-transform duration-300 active:scale-95 animate-glow cursor-pointer">
+                
+                <!-- Декоративные линии клапана конверта (SVG) -->
+                <svg class="absolute inset-0 w-full h-full rounded-3xl pointer-events-none opacity-40" viewBox="0 0 320 240" fill="none">
+                    <path d="M0 0 L160 125 L320 0" stroke="#E06D88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M0 240 L115 135" stroke="#F8B4C4" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M320 240 L205 135" stroke="#F8B4C4" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+
+                <!-- Центральная печать-сердце -->
+                <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-roseWarm to-roseSoft shadow-lg flex items-center justify-center animate-heartbeat border-4 border-white mb-4 z-10">
+                    <svg class="w-10 h-10 text-white drop-shadow-sm" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+
+                <h2 class="font-serif text-2xl font-bold text-textMain z-10">Тебе валентинка, Мади</h2>
+                <p class="text-xs text-textMuted mt-1.5 z-10 font-medium">Нажми на сердечко, чтобы открыть</p>
+            </button>
+
+            <p class="mt-8 text-xs text-textMuted/80 flex items-center gap-1.5">
+                <span>Коснись экрана в любом месте</span>
+                <span class="text-roseWarm">♡</span>
+            </p>
+        </section>
+
+        <!-- ЭКРАН 2: Открытая открытка с главным признанием (изначально скрыта) -->
+        <section id="letter-screen" class="w-full hidden opacity-0 translate-y-6 card-transition flex-col items-center">
+            
+            <!-- Карточка с посланием -->
+            <div class="w-full bg-white/85 backdrop-blur-lg rounded-[2rem] shadow-xl border border-white p-6 sm:p-8 text-center relative overflow-hidden">
+                
+                <!-- Мягкий блик сверху -->
+                <div class="absolute -top-16 -right-16 w-40 h-40 bg-roseSoft/30 rounded-full blur-2xl pointer-events-none"></div>
+                <div class="absolute -bottom-16 -left-16 w-40 h-40 bg-blush/60 rounded-full blur-2xl pointer-events-none"></div>
+
+                <!-- Маленькое пульсирующее сердечко сверху -->
+                <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-blush/80 text-roseWarm mb-3 animate-heartbeat shadow-inner">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+
+                <!-- Главная фраза -->
+                <h1 class="font-serif text-4xl sm:text-5xl font-bold text-roseDeep leading-tight tracking-tight mb-3">
+                    Я люблю тебя,<br>
+                    <span class="italic text-roseWarm">Мади</span>
+                </h1>
+
+                <!-- Нежный разделитель -->
+                <div class="flex items-center justify-center gap-3 my-4">
+                    <span class="h-[1px] w-12 bg-gradient-to-r from-transparent to-roseSoft"></span>
+                    <span class="text-roseWarm text-sm">❀</span>
+                    <span class="h-[1px] w-12 bg-gradient-to-l from-transparent to-roseSoft"></span>
+                </div>
+
+                <!-- Теплый текст признания -->
+                <p class="text-sm sm:text-base leading-relaxed text-textMain font-normal mb-5">
+                    Ты наполняешь каждый мой день светом, теплом и тихим счастьем. Рядом с тобой мир становится добрее, уютнее и ярче. Спасибо за твою нежность, улыбку и за то, что ты есть в моей жизни.
+                </p>
+
+                <!-- Интерактивный блок комплиментов / причин любви -->
+                <div class="bg-cream/90 rounded-2xl p-4 border border-roseSoft/40 shadow-inner mb-5 min-h-[88px] flex flex-col items-center justify-center transition-all duration-300">
+                    <span class="text-[11px] uppercase tracking-wider text-roseWarm font-semibold mb-1">Нежная мысль для тебя</span>
+                    <p id="compliment-text" class="font-serif italic text-lg sm:text-xl text-textMain font-semibold transition-opacity duration-300">
+                        «Твоя улыбка — моё самое любимое чудо»
+                    </p>
+                </div>
+
+                <!-- Крупные удобные кнопки для мобильного пальца -->
+                <div class="flex flex-col gap-3 w-full">
+                    <button id="next-compliment-btn" 
+                        class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-roseWarm to-[#EA859D] text-white font-medium text-sm shadow-md shadow-roseWarm/25 active:scale-95 transition-transform flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Ещё тёплые слова</span>
+                        <span class="text-base">✨</span>
+                    </button>
+
+                    <button id="send-hug-btn" 
+                        class="w-full py-3 px-5 rounded-2xl bg-white hover:bg-blush/40 text-roseDeep border border-roseSoft/60 font-medium text-sm active:scale-95 transition-transform flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Отправить обнимашки</span>
+                        <span>🤍</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Счётчик посланной нежности -->
+            <div class="mt-4 flex items-center gap-2 bg-white/60 backdrop-blur-sm px-4 py-1.5 rounded-full border border-white/80 shadow-sm">
+                <span class="text-xs text-textMuted">Сердечек отправлено Мади:</span>
+                <span id="heart-counter" class="text-xs font-bold text-roseDeep">1</span>
+                <span class="text-roseWarm text-xs">♥</span>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Всплывающее нежное уведомление при нажатии "Обнимашки" -->
+    <div id="toast-hug" class="fixed bottom-16 left-1/2 -translate-x-1/2 translate-y-10 opacity-0 pointer-events-none transition-all duration-500 z-50 w-[88%] max-w-xs">
+        <div class="bg-white/95 backdrop-blur-md border border-roseSoft px-5 py-3 rounded-2xl shadow-xl text-center">
+            <p class="text-sm font-medium text-roseDeep">Крепко-крепко обнимаю тебя, Мади! 💞</p>
+        </div>
+    </div>
+
+    <!-- Подвал -->
+    <footer class="w-full py-4 text-center z-10">
+        <p class="text-[11px] text-textMuted/80 font-medium">Сделано с бесконечной нежностью • Нажимай на экран</p>
+    </footer>
+
+    <script>
+        /**
+         * Инициализация интерактивной открытки для Мади
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            // Элементы интерфейса
+            const envelopeScreen = document.getElementById('envelope-screen');
+            const letterScreen = document.getElementById('letter-screen');
+            const openCardBtn = document.getElementById('open-card-btn');
+            const nextComplimentBtn = document.getElementById('next-compliment-btn');
+            const sendHugBtn = document.getElementById('send-hug-btn');
+            const complimentText = document.getElementById('compliment-text');
+            const heartCounterEl = document.getElementById('heart-counter');
+            const ambientLayer = document.getElementById('ambient-layer');
+            const toastHug = document.getElementById('toast-hug');
+
+            let heartCount = 1;
+            let currentComplimentIndex = 0;
+            let toastTimeout = null;
+
+            // Коллекция нежных комплиментов и признаний для Мади
+            const compliments = [
+                "«Твоя улыбка — моё самое любимое чудо»",
+                "«С тобой даже обычный день превращается в праздник»",
+                "«Ты делаешь меня самым счастливым человеком»",
+                "«В твоих глазах хочется утонуть и остаться навсегда»",
+                "«Спасибо за твою доброту, теплоту и нежность»",
+                "«Мади, ты — моё вдохновение и моё спокойствие»",
+                "«Каждый момент рядом с тобой бесценен»",
+                "«Я люблю тебя сильнее, чем можно выразить словами»"
+            ];
+
+            // Символы для парящих частиц и нажатий
+            const symbols = ['♥', '♡', '✨', '🌸', '💕'];
+
+            /**
+             * Обновляет счётчик сердечек в интерфейсе
+             */
+            function incrementHearts(amount = 1) {
+                heartCount += amount;
+                heartCounterEl.textContent = heartCount;
+            }
+
+            /**
+             * Создаёт мягкий салют из сердечек в точке касания / клика
+             */
+            function spawnTapHearts(x, y, count = 6) {
+                for (let i = 0; i < count; i++) {
+                    const el = document.createElement('span');
+                    el.className = 'tap-particle';
+                    el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+                    // Случайный цвет в палитре открытки
+                    const colors = ['#E06D88', '#F8B4C4', '#B84A65', '#F29CB0', '#FFD1DC'];
+                    el.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    el.style.fontSize = `${Math.floor(Math.random() * 14) + 14}px`;
+                    el.style.left = `${x}px`;
+                    el.style.top = `${y}px`;
+
+                    // Случайная траектория разлёта
+                    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+                    const dist1 = 35 + Math.random() * 30;
+                    const dist2 = 75 + Math.random() * 50;
+
+                    el.style.setProperty('--tx', `${Math.cos(angle) * dist1}px`);
+                    el.style.setProperty('--ty', `${Math.sin(angle) * dist1 - 20}px`);
+                    el.style.setProperty('--tx2', `${Math.cos(angle) * dist2}px`);
+                    el.style.setProperty('--ty2', `${Math.sin(angle) * dist2 - 55}px`);
+                    el.style.setProperty('--rot', `${(Math.random() - 0.5) * 60}deg`);
+
+                    document.body.appendChild(el);
+
+                    // Удаляем элемент после завершения анимации
+                    setTimeout(() => {
+                        el.remove();
+                    }, 1150);
+                }
+            }
+
+            /**
+             * Запускает фоновые плавно поднимающиеся сердечки
+             */
+            function createAmbientHeart() {
+                if (!ambientLayer) return;
+                const heart = document.createElement('span');
+                heart.textContent = Math.random() > 0.3 ? '♥' : '✨';
+                heart.style.position = 'absolute';
+                heart.style.left = `${Math.random() * 95}%`;
+                heart.style.bottom = '-20px';
+                heart.style.fontSize = `${Math.random() * 14 + 10}px`;
+                heart.style.color = Math.random() > 0.5 ? 'rgba(224, 109, 136, 0.25)' : 'rgba(255, 255, 255, 0.75)';
+                heart.style.animation = `riseAndFade ${Math.random() * 4 + 5}s ease-in forwards`;
+
+                ambientLayer.appendChild(heart);
+                setTimeout(() => {
+                    heart.remove();
+                }, 9000);
+            }
+
+            // Периодически добавляем фоновые сердечки
+            setInterval(createAmbientHeart, 850);
+            for (let i = 0; i < 6; i++) {
+                setTimeout(createAmbientHeart, i * 300);
+            }
+
+            /**
+             * Открытие конверта и переход к тексту открытки
+             */
+            openCardBtn.addEventListener('click', (e) => {
+                const rect = openCardBtn.getBoundingClientRect();
+                spawnTapHearts(rect.left + rect.width / 2, rect.top + rect.height / 2, 14);
+                incrementHearts(5);
+
+                // Плавное скрытие экрана конверта
+                envelopeScreen.classList.add('opacity-0', 'scale-95');
+                
+                setTimeout(() => {
+                    envelopeScreen.classList.add('hidden');
+                    letterScreen.classList.remove('hidden');
+                    letterScreen.classList.add('flex');
+
+                    // Небольшая задержка для запуска CSS-перехода появления
+                    requestAnimationFrame(() => {
+                        letterScreen.classList.remove('opacity-0', 'translate-y-6');
+                    });
+                }, 400);
+            });
+
+            /**
+             * Смена нежного комплимента
+             */
+            nextComplimentBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const rect = nextComplimentBtn.getBoundingClientRect();
+                spawnTapHearts(rect.left + rect.width / 2, rect.top, 7);
+                incrementHearts(1);
+
+                complimentText.style.opacity = '0';
+                setTimeout(() => {
+                    currentComplimentIndex = (currentComplimentIndex + 1) % compliments.length;
+                    complimentText.textContent = compliments[currentComplimentIndex];
+                    complimentText.style.opacity = '1';
+                }, 220);
+            });
+
+            /**
+             * Отправка виртуальных обнимашек (всплывающее окошко + салют сердец)
+             */
+            sendHugBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const centerX = window.innerWidth / 2;
+                const centerY = window.innerHeight / 2;
+                spawnTapHearts(centerX, centerY, 18);
+                incrementHearts(3);
+
+                // Показываем нежный тост
+                toastHug.classList.remove('opacity-0', 'translate-y-10');
+                if (toastTimeout) clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toastHug.classList.add('opacity-0', 'translate-y-10');
+                }, 2600);
+            });
+
+            /**
+             * Реакция на касание в любом месте экрана телефона
+             */
+            document.addEventListener('pointerdown', (e) => {
+                // Игнорируем повторный спаун, если клик уже обработан кнопкой
+                if (e.target.closest('button')) return;
+                spawnTapHearts(e.clientX, e.clientY, 5);
+                incrementHearts(1);
+            });
+        });
+    </script>
+</body>
+</html>
